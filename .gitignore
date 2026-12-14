@@ -11,3 +11,9 @@ node_modules/
 build/
 dist/
 coverage/
+
+venv/
+__pycache__/
+*.pyc
+notes.db
+.env
