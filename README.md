@@ -1,25 +1,26 @@
 # Quick Notes – Simple Note Management Application
 
-A lightweight, single-page full-stack web application built with **Python Flask**, **SQLite**, **HTML5**, **CSS3**, and **JavaScript**. Users can write personal text notes, save them permanently to SQLite, and view all saved notes immediately without reloading the browser.
+A lightweight, single-page full-stack web application built with **Python Flask**, **SQLite**, **HTML5**, **CSS3**, and **JavaScript**. Users can write personal text notes, save them persistently to SQLite, and view saved notes immediately without reloading the browser.
 
 ## Features
 
 - Create and save personal text notes asynchronously using the Fetch API.
-- Persistent storage in SQLite (`notes.db`) with automatic `notes` table creation.
-- Server-side input validation in Flask rejecting empty, whitespace-only, or invalid JSON requests with HTTP `400`.
-- Newest-first note ordering (`ORDER BY created_at DESC, id DESC`) loaded automatically on page open.
-- XSS-safe text rendering (`textContent`) and parameterized SQL queries (`?`).
-- Responsive layout for desktop and mobile browsers with clear empty, loading, success, and error states.
+- Persistent SQLite storage with automatic database and `notes` table creation.
+- Server-side validation rejecting empty, whitespace-only, and invalid JSON requests with HTTP `400`.
+- Newest-first note ordering using `ORDER BY created_at DESC, id DESC`.
+- XSS-safe text rendering using `textContent` and parameterized SQL queries.
+- Responsive desktop and mobile layout.
+- Clear loading, empty, success, and error states.
 
 ## Technology Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| Frontend | HTML5 | Page structure (`templates/index.html`) |
-| Styling | CSS3 | Responsive UI design (`static/style.css`) |
-| Frontend Logic | JavaScript + Fetch API | Asynchronous API calls (`static/script.js`) |
-| Backend | Python Flask | REST API & server (`app.py`) |
-| Database | SQLite | Persistent note storage (`notes.db`) |
+| Frontend | HTML5 | Page structure |
+| Styling | CSS3 | Responsive UI |
+| Frontend Logic | JavaScript + Fetch API | Asynchronous API calls |
+| Backend | Python Flask | REST API and server |
+| Database | SQLite | Persistent note storage |
 
 ## Project Folder Structure
 
@@ -28,8 +29,8 @@ quick-note-app/
 │
 ├── app.py
 ├── requirements.txt
-├── notes.db
 ├── README.md
+├── .gitignore
 │
 ├── docs/
 │   └── screenshot.png
@@ -42,102 +43,108 @@ quick-note-app/
     └── script.js
 ```
 
-## Installation & Virtual Environment Setup
+**Note:** The `notes.db` database file and `notes` table are automatically created when the Flask application starts. The database file is excluded from Git using `.gitignore`.
 
-1. Clone the repository and enter the project directory:
+## Installation & Setup
 
-   ```bash
-   git clone <your-repo-url>
-   cd quick-note-app
-   ```
+### 1. Clone the repository
 
-2. Create and activate a Python virtual environment:
+```bash
+git clone https://github.com/Rohanchavan07io/quick-note-app.git
+cd quick-note-app
+```
 
-   - **macOS / Linux:**
+### 2. Create and activate a virtual environment
 
-     ```bash
-     python3 -m venv venv
-     source venv/bin/activate
-     ```
+**macOS / Linux:**
 
-   - **Windows (PowerShell):**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-     ```powershell
-     python -m venv venv
-     venv\Scripts\Activate.ps1
-     ```
+**Windows (PowerShell):**
 
-3. Install dependencies:
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
 
 ## Running the Flask Server
 
-Start the Flask application:
+Start the application:
 
 ```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser. Saved notes persist in `notes.db` across browser refreshes and Flask server restarts.
+Open the following URL in your browser:
+
+`http://127.0.0.1:5000`
+
+Notes are stored in SQLite and persist across browser refreshes and Flask server restarts, as long as the local database file is retained.
 
 ## API Documentation
 
-### `POST /notes`
+### POST /notes
 
-Validates and saves a new note in `notes.db`.
+Validates and saves a new note.
 
-- **Request Body:**
+**Request Body:**
 
-  ```json
-  {
-    "text": "Complete Python assignment"
+```json
+{
+  "text": "Complete Python assignment"
+}
+```
+
+**Success Response – 201 Created:**
+
+```json
+{
+  "message": "Note saved successfully",
+  "note": {
+    "id": 1,
+    "text": "Complete Python assignment",
+    "created_at": "2026-12-14 14:30:00"
   }
-  ```
+}
+```
 
-- **Success Response (`201 Created`):**
+**Invalid Input Response – 400 Bad Request:**
 
-  ```json
-  {
-    "message": "Note saved successfully",
-    "note": {
-      "id": 1,
-      "text": "Complete Python assignment",
-      "created_at": "2026-12-14 14:30:00"
-    }
-  }
-  ```
+```json
+{
+  "error": "Note cannot be empty"
+}
+```
 
-- **Invalid Input Response (`400 Bad Request`):**
-
-  ```json
-  {
-    "error": "Note cannot be empty"
-  }
-  ```
-
-### `GET /notes`
+### GET /notes
 
 Retrieves all saved notes in descending creation order (newest first).
 
-- **Success Response (`200 OK`):**
+**Success Response – 200 OK:**
 
-  ```json
-  [
-    {
-      "id": 2,
-      "text": "Study Flask",
-      "created_at": "2026-12-14 15:00:00"
-    },
-    {
-      "id": 1,
-      "text": "Complete Python assignment",
-      "created_at": "2026-12-14 14:30:00"
-    }
-  ]
-  ```
+```json
+[
+  {
+    "id": 2,
+    "text": "Study Flask",
+    "created_at": "2026-12-14 15:00:00"
+  },
+  {
+    "id": 1,
+    "text": "Complete Python assignment",
+    "created_at": "2026-12-14 14:30:00"
+  }
+]
+```
 
 ## Application Screenshot
 
