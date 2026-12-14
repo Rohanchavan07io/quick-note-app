@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Notes – Simple Note Management Application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">QN</span>
+          <h1>Quick Notes</h1>
+        </div>
+        <p class="subtitle">
+          Write a quick note, save it permanently to SQLite, and view all saved
+          notes immediately without refreshing the page.
+        </p>
+      </header>
+
+      <main class="workspace-grid">
+        <section class="composer-card" aria-labelledby="composer-heading">
+          <form id="note-form" novalidate>
+            <div class="label-row">
+              <label id="composer-heading" for="note-input">New Note</label>
+              <span id="char-count" class="char-count">0 / 5,000</span>
+            </div>
+
+            <textarea
+              id="note-input"
+              name="text"
+              rows="5"
+              maxlength="5000"
+              placeholder="Write a study note, reminder, or quick thought..."
+            ></textarea>
+
+            <div class="composer-actions">
+              <span class="shortcut-hint">Press Ctrl+Enter to save</span>
+              <button id="save-btn" type="submit" class="primary-btn">
+                Save Note
+              </button>
+            </div>
+
+            <div
+              id="feedback-banner"
+              class="feedback-banner hidden"
+              aria-live="polite"
+            ></div>
+          </form>
+        </section>
+
+        <section class="notes-section" aria-labelledby="saved-notes-heading">
+          <div class="section-header">
+            <h2 id="saved-notes-heading">Saved Notes</h2>
+            <span id="notes-count" class="notes-count">0 notes</span>
+          </div>
+
+          <div id="notes-container" class="notes-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
